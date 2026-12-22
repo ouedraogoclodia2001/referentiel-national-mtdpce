@@ -1,0 +1,44 @@
+﻿code;sigle;alias;libelle;type;rattachement;periode_debut;periode_fin;etat;filtre_perimetre;document_id;localisation;note
+MTDPCE;MPT;;Ministère des Postes et Télécommunications;MINISTERE;;2002;2006;ANCIEN;NON;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;
+MTDPCE;MPTIC;;Ministère des Postes et des Technologies de l’Information et de la Communication;MINISTERE;;2006;2011;ANCIEN;NON;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;Fusion de la DELGI et du Ministère des Postes et Télécommunications
+MTDPCE;MTPEN;;Ministère des Transports, des Postes et de l’Economie Numérique;MINISTERE;;2011;2013;ANCIEN;NON;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;Fusion du MPTIC et du MT
+MTDPCE;MDENP;;Ministère du Développement de l’Economie Numérique et des Postes;MINISTERE;;2013;2020;ANCIEN;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;Le tableau « Evolution institutionnelle de 1982 à 2021 » (p. PDF 35) date le MDENP de 2012
+MTDPCE;MENPTD;;Ministère de l’Économie Numérique, des Postes et de la Transformation Digitale;MINISTERE;;2020;2021;ANCIEN;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;
+MTDPCE;MTDPCE;;Ministère de la Transition Digitale, des Postes et des Communications Électroniques;MINISTERE;;2021;;ACTUEL;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;
+ARCEP;ARTEL;;Autorité de Régulation des Télécommunications;STRUCTURE_RATTACHEE;MTDPCE;2000;2008;ANCIEN;NON;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;
+ARCEP;ARCE;;Autorité de Régulation des Communications Electroniques;STRUCTURE_RATTACHEE;MTDPCE;2008;2010;ANCIEN;NON;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;
+ARCEP;ARCEP;;Autorité de Régulation des Communications Electroniques et des Postes;STRUCTURE_RATTACHEE;MTDPCE;2010;;ACTUEL;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107;
+LA_POSTE_BF;SONAPOST;;Société Nationale des Postes;STRUCTURE_RATTACHEE;MTDPCE;1994;2019;ANCIEN;OUI;DOC_ANNUAIRE_2023;Texte, p. PDF 29;
+LA_POSTE_BF;LA POSTE BF;LA POSTE-BF|LA POSTE|La Poste Burkina Faso;La Poste Burkina Faso;STRUCTURE_RATTACHEE;MTDPCE;2019;;ACTUEL;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107, et Sigles et abréviations, p. PDF 5;
+ANPTIC;ANPTIC;;Agence nationale de promotion des technologies de l’information et de la communication;STRUCTURE_RATTACHEE;MTDPCE;2014;;ACTUEL;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107, et Sigles et abréviations, p. PDF 5;
+ANSSI;ANSSI;;Agence nationale de sécurité des systèmes d’information;STRUCTURE_RATTACHEE;MTDPCE;2013;;ACTUEL;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107, et Sigles et abréviations, p. PDF 5;
+CIL;CIL;;Commission de l’informatique et des libertés;STRUCTURE_RATTACHEE;MTDPCE;2004;;ACTUEL;OUI;DOC_ANNUAIRE_2023;Chronologie institutionnelle, p. PDF 107, et Sigles et abréviations, p. PDF 5;
+DGESS;DGESS;;Direction générale des études et des statistiques sectorielles;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Sigles et abréviations, p. PDF 5;
+DRH;DRH;;Direction des ressources humaines;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Sigles et abréviations, p. PDF 5;
+DSI;DSI;;Direction des services informatiques;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Sigles et abréviations, p. PDF 5;
+DGDI;DGDI;;Direction générale du développement de l’industrie numérique;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Sigles et abréviations, p. PDF 5;
+DGAP;DGAP;;Direction générale des activités postales;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_PS_CSM;Sigles et abréviations, p. PDF 5;
+DGTIC;DGTIC;;Direction générale des TIC;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_PS_CSM;Sigles et abréviations, p. PDF 5;
+DGCE;DGCE;;Direction générale des communications électroniques;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+DGTD;DGTD;;Direction générale de la transformation digitale;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+DGF;DGF;;Direction de la gestion des finances;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+ITS;ITS;;Inspection technique des services;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+DCRP;DCRP;;Direction de la communication et des relations presse;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+DDII;DDII;;Direction du développement institutionnel et de l’innovation;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+DMP;DMP;;Direction des marchés publics;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+DAD;DAD;;Direction des archives et de la documentation;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+DSO;DSO;;Direction de la solde et de l’ordonnancement;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+BCMP;BCMP;BCM;Bureau comptable matières principal;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+SPIVTEN;SPIVTEN;SP- IVTEN|SP-IVTEN;Secrétariat permanent de l’innovation et de la veille sur les technologies émergentes du numérique;DIRECTION;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+PACTDIGITAL;PACTDIGITAL;;PACTDIGITAL;PROJET;MTDPCE;;;ACTUEL;NON;;;
+UGP_WURI;UGP/WURI;;UGP/WURI;PROJET;MTDPCE;;;ACTUEL;NON;;;
+BCEAO;BCEAO;;Banque centrale des états de l’Afrique de l’ouest;EXTERNE;;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Sigles et abréviations, p. PDF 5;
+INSD;INSD;;Institut national de la statistique et de la démographie;EXTERNE;;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Sigles et abréviations, p. PDF 5;
+CSC;CSC;Conseil supérieur de la communication;Conseil supérieur de la communication;EXTERNE;;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Sigles et abréviations, p. PDF 5;
+BANQUE_MONDIALE;The World Bank;Banque Mondiale;Banque Mondiale;EXTERNE;;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Démarche méthodologique, p. PDF 6;
+ONATEL;ONATEL SA;ONATEL;Office National des Télécommunications;EXTERNE;;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Texte, p. PDF 106;
+TELECEL_FASO;TELECEL FASO;;TELECEL FASO;EXTERNE;;;;ACTUEL;NON;;;
+ABDI;ABDI;;Association Burkinabè des noms de Domaine Internet;EXTERNE;;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Texte, p. PDF 33;
+DIRCAB;DirCab;;Directeur de cabinet;AUTRE;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+CMLS;CMLS;;Comité ministériel de lutte contre le VIH/SIDA et les IST;AUTRE;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;
+CAC;CAC;;Cellule anti-corruption;AUTRE;MTDPCE;;;ACTUEL;NON;DOC_ANNUAIRE_2023;Organisation du ministère, p. PDF 26;

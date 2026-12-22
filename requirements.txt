@@ -1,0 +1,22 @@
+# Référentiel national d'indicateurs : dépendances Python (pip install -r requirements.txt)
+# Versions fixées : celles avec lesquelles les résultats ont été vérifiés le 2026-12-22 (Python 3.13).
+# La liste complète, dépendances indirectes comprises, est dans requirements-verrouille.txt.
+# Extraction (00) et réconciliation (05)
+pdfplumber==0.11.11
+pdfminer.six==20260107
+openpyxl==3.1.5
+python-docx==1.2.0
+pandas==3.1.2
+jsonschema==4.26.0
+# Chargement (01), API (02), agent (03), tableau de bord (04), tests
+fastapi==0.168.4
+uvicorn==0.58.0
+psycopg2-binary==2.9.13
+pydantic==2.14.4
+requests==2.34.2
+ollama==0.6.5
+streamlit==1.69.0
+plotly==7.2.0
+pytest==9.2.0
+# Export PDF de la fiche d'un indicateur (facultatif : sans lui, l'export se fait en Word)
+reportlab==5.1.3

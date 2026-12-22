@@ -1,0 +1,28 @@
+﻿ID_plan;Libellé_plan;ID_série;Libellé_série;Relation;Score;Mots_clés;Décision;Observation
+BF_MTDPCE_CSM_001;La bande passante internationale par abonné (en bit/seconde/habitant);BF_MTDPCE_INF_129;Capacité de la bande passante internationale (Gbps);PROCHE;0,801;BANDE_PASSANTE;VALIDE;
+BF_MTDPCE_INF_001;Linéaire de fibre optique posée;BF_MTDPCE_INF_144;Evolution de la longueur du réseau fibre optique;PROCHE;0,9;FIBRE_OPTIQUE;VALIDE;Cibles annuelles (km posés dans l'année) et série en stock cumulé : pas de taux d'exécution.
+BF_MTDPCE_INF_001;Linéaire de fibre optique posée;BF_MTDPCE_INF_145;Evolution relative de la longueur du réseau fibre optique en kilomètres;PROCHE;0,881;FIBRE_OPTIQUE;VALIDE;
+BF_MTDPCE_INF_003;Nombre de communes interconnectées au RESINA;BF_MTDPCE_INF_125;Evolution du nombre de bâtiments administratifs connectés au RESINA de 2017 à 2023;PROCHE;0,559;RESINA;;
+BF_MTDPCE_INF_003;Nombre de communes interconnectées au RESINA;BF_MTDPCE_INF_123;Nombre de nouveaux bâtiments administratifs connectés au RESINA;PROCHE;0,505;RESINA;;
+BF_MTDPCE_INF_115;Nombre de bâtiments administratifs interconnectés au RESINA;BF_MTDPCE_INF_123;Nombre de nouveaux bâtiments administratifs connectés au RESINA;IDENTIQUE;;;VALIDE;
+BF_MTDPCE_INF_115;Nombre de bâtiments administratifs interconnectés au RESINA;BF_MTDPCE_INF_125;Evolution du nombre de bâtiments administratifs connectés au RESINA de 2017 à 2023;IDENTIQUE;;;VALIDE;
+BF_MTDPCE_INF_117;Taux de couverture nationale de la population en réseau mobile large bande (3G/4G);BF_MTDPCE_TEL_007;Evolution du taux de couverture du territoire et de la population en réseau mobile 3G (en pourcentage) de 2018 à 2023;PROCHE;0,793;COUVERTURE_RESEAU, LARGE_BANDE;VALIDE;
+BF_MTDPCE_INF_117;Taux de couverture nationale de la population en réseau mobile large bande (3G/4G);BF_MTDPCE_TEL_008;Evolution du taux de couverture du territoire et de la population en réseau mobile 4G (en pourcentage) de 2019 à 2023;PROCHE;0,793;COUVERTURE_RESEAU, LARGE_BANDE;VALIDE;
+BF_MTDPCE_INF_118;Taux de pénétration de la population nationale à l'internet (mobile et fixe);BF_MTDPCE_TEL_005;Evolution du taux de pénétration de la population nationale à la téléphonie mobile (en pourcentage);PROCHE;0,589;PENETRATION;;
+BF_MTDPCE_ITC_001;Longueur de fibre optique (km);BF_MTDPCE_INF_145;Evolution relative de la longueur du réseau fibre optique en kilomètres;PROCHE;0,921;FIBRE_OPTIQUE;VALIDE;
+BF_MTDPCE_ITC_001;Longueur de fibre optique (km);BF_MTDPCE_INF_144;Evolution de la longueur du réseau fibre optique;IDENTIQUE;0,866;FIBRE_OPTIQUE;VALIDE;
+BF_MTDPCE_ITC_001;Longueur de fibre optique (km);BF_MTDPCE_INF_120;Evolution de la longueur du réseau fibre optique réalisée (en Kilomètre) de 2015 à 2023;PROCHE;0,823;FIBRE_OPTIQUE;VALIDE;
+BF_MTDPCE_ITC_006;Taux de couverture du territoire nationale en réseaux mobile;BF_MTDPCE_TEL_006;Evolution du taux de couverture du territoire et de la population en réseau mobile 2G (en pourcentage) de 2018 à 2023;PROCHE;0,844;COUVERTURE_RESEAU;VALIDE;
+BF_MTDPCE_ITC_006;Taux de couverture du territoire nationale en réseaux mobile;BF_MTDPCE_TEL_007;Evolution du taux de couverture du territoire et de la population en réseau mobile 3G (en pourcentage) de 2018 à 2023;PROCHE;0,666;COUVERTURE_RESEAU;;
+BF_MTDPCE_ITC_006;Taux de couverture du territoire nationale en réseaux mobile;BF_MTDPCE_TEL_008;Evolution du taux de couverture du territoire et de la population en réseau mobile 4G (en pourcentage) de 2019 à 2023;PROCHE;0,666;COUVERTURE_RESEAU;;
+BF_MTDPCE_POS_001;Nombre de nouvelles agences de LA POSTE BF construites;BF_MTDPCE_POS_079;Répartition des agences postales par région et par commune en 2023 (Nombre);PROCHE;0,694;AGENCE_POSTALE;;
+BF_MTDPCE_POS_001;Nombre de nouvelles agences de LA POSTE BF construites;BF_MTDPCE_POS_062;Agences interconnectées par an (Evolution du nombre d’agences postales interconnectées au réseau informatique);PROCHE;0,647;AGENCE_POSTALE;;
+BF_MTDPCE_POS_019;Nombre de comptes CNE mis à jour;BF_MTDPCE_POS_077;Evolution du nombre de comptes CNE et CCP;PROCHE;0,733;FINANCE_POSTALE;VALIDE;
+BF_MTDPCE_POS_057;Taux de couverture géographique des agences postales;BF_MTDPCE_POS_065;Evolution de la couverture géographique des agences postales par région;PROCHE;0,965;AGENCE_POSTALE;VALIDE;
+BF_MTDPCE_POS_057;Taux de couverture géographique des agences postales;BF_MTDPCE_POS_060;Taux de couverture par type de commune et par région en agences postales en 2023 (en %);PROCHE;0,824;AGENCE_POSTALE;VALIDE;
+BF_MTDPCE_POS_057;Taux de couverture géographique des agences postales;BF_MTDPCE_POS_079;Répartition des agences postales par région et par commune en 2023 (Nombre);PROCHE;0,662;AGENCE_POSTALE;;
+BF_MTDPCE_POS_058;Taux moyen d’accroissement des Comptes courants postaux/ Caisse nationale d'épargne (CCP/CNE);BF_MTDPCE_POS_077;Evolution du nombre de comptes CNE et CCP;PROCHE;0,729;FINANCE_POSTALE;VALIDE;
+BF_MTDPCE_POS_059;Ratio nombre d’habitants par agence postale;BF_MTDPCE_POS_068;Répartition des agences postales par population de 100 000 habitants en 2023;PROCHE;0,683;AGENCE_POSTALE;;
+BF_MTDPCE_POS_059;Ratio nombre d’habitants par agence postale;BF_MTDPCE_POS_079;Répartition des agences postales par région et par commune en 2023 (Nombre);PROCHE;0,66;AGENCE_POSTALE;;
+BF_MTDPCE_SEC_003;Proportion des incidents de sécurité de l'information déclarés à l'ANSSI pris en charge;BF_MTDPCE_SEC_053;Nombre d'incidents rapportés (Gestion de la sécurité des systèmes d’information);PROCHE;0,666;CYBERSECURITE, INCIDENT;;
+BF_MTDPCE_SEC_005;Nombre d'audits de sécurité des systèmes d'information réalisés;BF_MTDPCE_SEC_051;Nombre d’organismes audités (Gestion de la sécurité des systèmes d’information);PROCHE;0,805;AUDIT, CYBERSECURITE;VALIDE;

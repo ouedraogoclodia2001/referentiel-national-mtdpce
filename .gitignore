@@ -1,0 +1,24 @@
+# Secrets et configuration locale : ne jamais publier
+.env
+.env.*
+!env.exemple
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Journaux et fichiers temporaires
+*.log
+journal_api.log
+~$*
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Sauvegardes et archives locales
+sauvegardes/
+archives/
+*.zip

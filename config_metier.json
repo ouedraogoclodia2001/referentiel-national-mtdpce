@@ -1,0 +1,274 @@
+{
+  "_lisez_moi": [
+    "Règles métier de l'extraction (00_extraction_et_filtrage_mtdpce.py). Ce fichier se modifie dans un éditeur de texte ; le code Python ne change pas.",
+    "Après une modification : python lancer.py --extraire (extraction, rapprochement), puis python lancer.py --charger.",
+    "Les textes entre guillemets se terminent par une virgule sauf le dernier d'une liste. Un motif est une expression régulière appliquée au libellé sans casse.",
+    "Sans ce fichier, les règles écrites dans le script s'appliquent."
+  ],
+  "ids_figes_pam": [
+    {
+      "ligne_matrice": 50,
+      "id_unique": "BF_MTDPCE_INF_001"
+    },
+    {
+      "ligne_matrice": 54,
+      "id_unique": "BF_MTDPCE_INF_001"
+    },
+    {
+      "ligne_matrice": 71,
+      "id_unique": "BF_MTDPCE_INF_002"
+    },
+    {
+      "ligne_matrice": 72,
+      "id_unique": "BF_MTDPCE_INF_003"
+    },
+    {
+      "ligne_matrice": 94,
+      "id_unique": "BF_MTDPCE_NUM_001"
+    },
+    {
+      "ligne_matrice": 138,
+      "id_unique": "BF_MTDPCE_SEC_001"
+    },
+    {
+      "ligne_matrice": 140,
+      "id_unique": "BF_MTDPCE_SEC_002"
+    },
+    {
+      "ligne_matrice": 141,
+      "id_unique": "BF_MTDPCE_SEC_003"
+    },
+    {
+      "ligne_matrice": 142,
+      "id_unique": "BF_MTDPCE_SEC_004"
+    },
+    {
+      "ligne_matrice": 146,
+      "id_unique": "BF_MTDPCE_SEC_005"
+    },
+    {
+      "ligne_matrice": 166,
+      "id_unique": "BF_MTDPCE_POS_001"
+    }
+  ],
+  "_ids_figes_pam": "Identifiants validés lors du pilote : ligne Excel de la matrice du plan d'action -> identifiant unique.",
+  "libelles_valides": {
+    "BF_MTDPCE_INF_001": "Linéaire de fibre optique posée",
+    "BF_MTDPCE_INF_002": "Nombre de bâtiments administratifs interconnectés au RESINA",
+    "BF_MTDPCE_INF_003": "Nombre de communes interconnectées au RESINA",
+    "BF_MTDPCE_NUM_001": "Nombre de procédures administratives dématérialisées",
+    "BF_MTDPCE_SEC_001": "Nombre de personnes sensibilisées sur la cybersécurité",
+    "BF_MTDPCE_SEC_002": "Nombre d'OIC supervisés conformément au plan annuel de supervision",
+    "BF_MTDPCE_SEC_003": "Proportion des incidents de sécurité de l'information déclarés à l'ANSSI pris en charge",
+    "BF_MTDPCE_SEC_004": "Nombre de bulletins de sécurité élaborés",
+    "BF_MTDPCE_SEC_005": "Nombre d'audits de sécurité des systèmes d'information réalisés",
+    "BF_MTDPCE_POS_001": "Nombre de nouvelles agences de LA POSTE BF construites"
+  },
+  "_libelles_valides": "Libellé officiel retenu pour un identifiant validé.",
+  "equivalences": [
+    {
+      "variante": "Linéaire de fibre optique déployée",
+      "libelle_reference": "Linéaire de fibre optique posée en km"
+    },
+    {
+      "variante": "Nombre de bâtiments administratifs interconnectés au RESINA",
+      "libelle_reference": "Nombre de bâtiments interconnectés"
+    }
+  ],
+  "_equivalences": "Deux libellés différents qui désignent le même indicateur.",
+  "liens_valides": [
+    {
+      "id_unique": "BF_MTDPCE_INF_001",
+      "debut_libelle_serie": "Evolution de la longueur du réseau fibre optique",
+      "relation": "PROCHE",
+      "commentaire": "Stock cumulé tous acteurs ; la matrice mesure un flux par activité."
+    },
+    {
+      "id_unique": "BF_MTDPCE_INF_002",
+      "debut_libelle_serie": "Nombre de nouveaux bâtiments administratifs connectés au RESINA",
+      "relation": "IDENTIQUE",
+      "commentaire": "Flux annuel de bâtiments connectés."
+    },
+    {
+      "id_unique": "BF_MTDPCE_INF_002",
+      "debut_libelle_serie": "Evolution du nombre de bâtiments administratifs connectés au RESINA",
+      "relation": "PROCHE",
+      "commentaire": "Stock cumulé par type de connexion."
+    },
+    {
+      "id_unique": "BF_MTDPCE_INF_003",
+      "debut_libelle_serie": "Nombre de localités (provinces) couvertes par le RESINA",
+      "relation": "PROCHE",
+      "commentaire": "Maille province et non commune."
+    },
+    {
+      "id_unique": "BF_MTDPCE_SEC_001",
+      "debut_libelle_serie": "Nombre de personnes sensibilisées au bon usage des TIC",
+      "relation": "PROCHE",
+      "commentaire": "Série de la CIL ; la matrice vise la cybersécurité (ANSSI)."
+    },
+    {
+      "id_unique": "BF_MTDPCE_SEC_002",
+      "debut_libelle_serie": "Nombre d'organismes bénéficiant de protection spéciale",
+      "relation": "PROCHE",
+      "commentaire": "Organismes à infrastructures critiques protégés par l'ANSSI."
+    },
+    {
+      "id_unique": "BF_MTDPCE_SEC_002",
+      "debut_libelle_serie": "Pourcentage d'organismes particuliers supervisés",
+      "relation": "PROCHE",
+      "commentaire": "Taux et non nombre."
+    },
+    {
+      "id_unique": "BF_MTDPCE_SEC_003",
+      "debut_libelle_serie": "Pourcentage des incidents de sécurité de l'information résolus",
+      "relation": "PROCHE",
+      "commentaire": "« Résolus » et non « pris en charge »."
+    },
+    {
+      "id_unique": "BF_MTDPCE_SEC_003",
+      "debut_libelle_serie": "Nombre d'incidents rapportés",
+      "relation": "PROCHE",
+      "commentaire": "Dénominateur du taux."
+    },
+    {
+      "id_unique": "BF_MTDPCE_SEC_004",
+      "debut_libelle_serie": "Nombre d'alertes diffusées",
+      "relation": "PROCHE",
+      "commentaire": "Alertes et non bulletins."
+    },
+    {
+      "id_unique": "BF_MTDPCE_SEC_005",
+      "debut_libelle_serie": "Nombre d'organismes audités",
+      "relation": "PROCHE",
+      "commentaire": "Organismes audités et non audits."
+    },
+    {
+      "id_unique": "BF_MTDPCE_POS_001",
+      "debut_libelle_serie": "Evolution de la couverture géographique des agences postales par région",
+      "relation": "PROCHE",
+      "commentaire": "Stock d'agences postales ; la matrice compte les agences construites."
+    }
+  ],
+  "_liens_valides": "Liens validés entre un indicateur de la matrice et une série statistique (relation : IDENTIQUE ou PROCHE).",
+  "regles_alignement_pnd": [
+    {
+      "motif_action": "connectivit[ée] large bande",
+      "effet_pnd": "PND.EA4.6.1",
+      "base": "PND § II.5.4.6 : « (i) le développement de la connectivité large bande au grand public »"
+    },
+    {
+      "motif_action": "intranet|resina|h[ée]bergement",
+      "effet_pnd": "PND.EA4.6.1",
+      "base": "PND § II.5.4.6 : « (ii) le renforcement du RESINA ; (iii) le renforcement des capacités d'hébergement et de stockage de données »"
+    },
+    {
+      "motif_action": "administration [ée]lectronique",
+      "effet_pnd": "PND.EA4.6.2",
+      "base": "PND § II.5.4.6 : « (i) le développement de l'administration électronique »"
+    },
+    {
+      "motif_action": "s[ée]curisation|cyber",
+      "effet_pnd": "PND.EA4.6.2",
+      "base": "PND § II.5.4.6 : « (ii) le renforcement de la sécurisation du cyberespace national »"
+    },
+    {
+      "motif_action": "donn[ée]es [àa] caract[èe]re",
+      "effet_pnd": "PND.EA4.6.2",
+      "base": "PND § II.5.4.6 : « (iii) le renforcement de la protection des données à caractère sensible et/ou personnel »"
+    },
+    {
+      "motif_action": "[ée]mergente",
+      "effet_pnd": "PND.EA4.6.2",
+      "base": "PND § II.5.4.6 : « (iv) la promotion de l'usage des technologies numériques émergentes »"
+    },
+    {
+      "motif_action": "expertise nationale|entrepreneuriat",
+      "effet_pnd": "PND.EA4.6.2",
+      "base": "PND § II.5.4.6 : « (v) le développement de l'expertise nationale et de l'entrepreneuriat numérique »"
+    },
+    {
+      "motif_action": "r[ée]seau postal",
+      "effet_pnd": "PND.EA4.6.3",
+      "base": "PND § II.5.4.6 : « (i) l'extension et la modernisation du réseau postal »"
+    },
+    {
+      "motif_action": "inclusion financi[èe]re",
+      "effet_pnd": "PND.EA4.6.3",
+      "base": "PND § II.5.4.6 : « (ii) la promotion de l'inclusion financière postale »"
+    },
+    {
+      "motif_action": "activit[ée]s postales",
+      "effet_pnd": "PND.EA4.6.3",
+      "base": "PND § II.5.4.6 : « (iii) le développement d'un environnement favorable à l'exercice des activités postales »"
+    }
+  ],
+  "_regles_alignement_pnd": "Déduction action (PAM, PTA) -> effet attendu du PND : la première règle dont le motif se trouve dans le libellé de l'action s'applique.",
+  "alignement_par_programme": {
+    "1": "PND.EA4.6.1",
+    "2": "PND.EA4.6.2",
+    "3": "PND.EA4.6.3"
+  },
+  "_alignement_par_programme": "À défaut de règle : effet du PND par numéro de programme. Programme absent : aucun effet déduit.",
+  "alignements_odd": [
+    {
+      "effet_pnd": "PND.EA4.6.1",
+      "cible_odd": "ODD.C17.8",
+      "libelle": "Cible 17.8"
+    },
+    {
+      "effet_pnd": "PND.EA4.6.1",
+      "cible_odd": "ODD.C9.C",
+      "libelle": "Cible 9.c"
+    },
+    {
+      "effet_pnd": "PND.EA4.6.2",
+      "cible_odd": "ODD.C9.C",
+      "libelle": "Cible 9.c"
+    },
+    {
+      "effet_pnd": "PND.EA4.6.3",
+      "cible_odd": "ODD.C9.1",
+      "libelle": "Cible 9.1"
+    }
+  ],
+  "_alignements_odd": "Liens écrits dans le PND entre effets attendus et cibles ODD (Tableau 6, p. PDF 92-93).",
+  "rapprochements_definition": [
+    {
+      "motif_libelle": "^taux de couverture .*population.*(reseau|3g|4g|large bande)",
+      "motif_concept": "^taux de couverture de la population en reseau",
+      "formule_seule": false
+    },
+    {
+      "motif_libelle": "^taux de couverture du territoire",
+      "motif_concept": "^taux de couverture du territoire",
+      "formule_seule": false
+    },
+    {
+      "motif_libelle": "^taux de penetration .*internet",
+      "motif_concept": "^taux de penetration a internet",
+      "formule_seule": false
+    },
+    {
+      "motif_libelle": "bande passante international|largeur de bande internet international",
+      "motif_concept": "^bande passante internationale$",
+      "formule_seule": false
+    },
+    {
+      "motif_libelle": "^(longueur|lineaire) de fibre optique",
+      "motif_concept": "^reseau fibre optique$",
+      "formule_seule": false
+    },
+    {
+      "motif_libelle": "^taux de couverture geographique des agences",
+      "motif_concept": "^couverture geographique des agences",
+      "formule_seule": false
+    },
+    {
+      "motif_libelle": "^taux moyen d accroissement",
+      "motif_concept": "^tama$",
+      "formule_seule": true
+    }
+  ],
+  "_rapprochements_definition": "Définition d'un concept des sources proposée à un indicateur de plan. Motifs appliqués aux libellés sans accents ni majuscules."
+}

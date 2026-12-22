@@ -1,0 +1,1715 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bf:mtdpce:referentiel-indicateurs:schema:1.7.0",
+  "title": "Référentiel national d'indicateurs de développement — modèle d'échange",
+  "description": "Structure d'échange du référentiel (métadonnées structurelles et de référence alignées sur le modèle d'information SDMX : concepts, listes de codes, dimensions FREQ/REF_AREA/SEX/AGE/TIME_PERIOD, attributs UNIT_MEASURE/UNIT_MULT/OBS_STATUS). Toute métadonnée absente des fichiers sources porte la valeur littérale \"[MANQUANT]\". Version 1.4.0 : listes_de_codes (correspondance de chaque code avec une liste officielle : SDMX, IAEG-SDGs, ISO 3166) ; correspondance_odd sur l'indicateur ; nouveaux codes d'unité (PER_100_POP, PER_10000_POP, PER_100000_POP, IX, RO, T, DAY, BPS, MW, GWH, M3, PER_100_KM2, PER_1000_KM2). Version 1.3.0 : indicateurs_lies porte statut (VALIDE, DEDUIT), score, methode et mots_cles ; bloc rapport_reconciliation (05_reconciliation_semantique.py). Version 1.2.0 : champ obligatoire niveau_planification (EXPLORATOIRE, STRATEGIQUE, OPERATIONNEL ; Loi n°034-2018/AN, art. 4, 5, 17 et 61). Version 1.1.0 : identifiant BF_<AGENCE>_<DOMAINE>_<NNN> validé ; champ lien_pnd_deduit sur tout lien vers le PND ; champ historique_conflits (règle : le document le plus récent fait référence, l'ancienne valeur est conservée). Version 1.5.0 : référentiel unique à ancrages multiples (ancrages[], niveaux_planification[], échelon des cadres, organisations et historique des sigles, responsable de collecte).",
+  "type": "object",
+  "required": [
+    "referentiel",
+    "documents_source",
+    "cadres_strategiques",
+    "alignements",
+    "indicateurs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "referentiel": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "date_generation",
+        "agence_mainteneur",
+        "norme"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "date_generation": {
+          "type": "string",
+          "format": "date"
+        },
+        "agence_mainteneur": {
+          "type": "string"
+        },
+        "norme": {
+          "type": "string"
+        },
+        "conventions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "documents_source": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DocumentSource"
+      },
+      "minItems": 1
+    },
+    "cadres_strategiques": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CadreStrategique"
+      }
+    },
+    "alignements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Alignement"
+      }
+    },
+    "indicateurs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Indicateur"
+      }
+    },
+    "glossaire": {
+      "type": "array",
+      "description": "Concepts définis dans les sources (glossaires des Annuaires, notes méthodologiques des Tableaux de bord).",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept",
+          "definition",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "concept": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/RefSource"
+          }
+        }
+      }
+    },
+    "rapport_extraction": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "document_id",
+          "statut"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "document_id": {
+            "type": "string"
+          },
+          "statut": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rapport_reconciliation": {
+      "type": "object",
+      "description": "Bilan de la réconciliation sémantique : paramètres, liens ajoutés, niveaux hérités, valeurs de référence du PND ajoutées ou non rattachées."
+    },
+    "listes_de_codes": {
+      "type": "array",
+      "description": "Correspondance des codes employés avec les listes de codes officielles.",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept",
+          "role",
+          "liste_officielle",
+          "codes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "concept": {
+            "enum": [
+              "FREQ",
+              "REF_AREA",
+              "SEX",
+              "AGE",
+              "UNIT_MEASURE",
+              "UNIT_MULT",
+              "OBS_STATUS"
+            ]
+          },
+          "role": {
+            "enum": [
+              "DIMENSION",
+              "ATTRIBUT"
+            ]
+          },
+          "liste_officielle": {
+            "type": "object",
+            "required": [
+              "id",
+              "agence",
+              "version"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "agence": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "verifie_le": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          },
+          "codes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "code",
+                "libelle",
+                "code_officiel",
+                "statut"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "libelle": {
+                  "type": "string"
+                },
+                "code_officiel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "statut": {
+                  "enum": [
+                    "IDENTIQUE",
+                    "CORRESPONDANCE",
+                    "LOCAL"
+                  ],
+                  "description": "IDENTIQUE : même code que la liste officielle. CORRESPONDANCE : code officiel différent. LOCAL : absent de la liste officielle."
+                },
+                "utilise": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "organisations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Organisation"
+      },
+      "description": "Institutions et historique de leurs sigles (09_organisations.csv)."
+    },
+    "rapport_dedoublonnage": {
+      "type": "object",
+      "description": "Bilan du dédoublonnage (script 05, section 0) : effectifs avant et après, groupes fusionnés, paires à valider."
+    }
+  },
+  "$defs": {
+    "Manquant": {
+      "const": "[MANQUANT]"
+    },
+    "TexteOuManquant": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Texte issu d'une source, ou \"[MANQUANT]\"."
+    },
+    "StatutMeta": {
+      "description": "Qualité d'origine d'une métadonnée.",
+      "enum": [
+        "SOURCE_DIRECTE",
+        "CONCEPT_PROCHE",
+        "DEDUIT",
+        "NON_APPLICABLE",
+        "MANQUANT"
+      ]
+    },
+    "RefSource": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "localisation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "type": "string"
+        },
+        "localisation": {
+          "type": "string",
+          "description": "Feuille/ligne, tableau, page PDF."
+        },
+        "extrait": {
+          "type": "string"
+        }
+      }
+    },
+    "DocumentSource": {
+      "type": "object",
+      "required": [
+        "id",
+        "fichier",
+        "titre",
+        "type_document",
+        "roles",
+        "rang_recence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^DOC_[A-Z0-9_]+$"
+        },
+        "fichier": {
+          "type": "string"
+        },
+        "titre": {
+          "type": "string"
+        },
+        "type_document": {
+          "enum": [
+            "CADRE_JURIDIQUE",
+            "REFERENTIEL_NATIONAL",
+            "POLITIQUE_SECTORIELLE",
+            "PLAN_ACTION_MINISTERIEL",
+            "PLAN_TRAVAIL_ANNUEL",
+            "ANNUAIRE_STATISTIQUE",
+            "TABLEAU_DE_BORD"
+          ]
+        },
+        "edition": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "DEFINITIONS_METHODOLOGIQUES",
+              "SERIES_CHIFFREES",
+              "CADRE_STRATEGIQUE",
+              "CIBLES_PROGRAMMATION",
+              "CADRE_JURIDIQUE"
+            ]
+          }
+        },
+        "rang_recence": {
+          "type": "integer",
+          "description": "Plus le rang est élevé, plus le document est récent. En cas de valeurs contradictoires, la valeur du document de rang le plus élevé est retenue."
+        },
+        "niveau_planification": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NiveauPlanification"
+            },
+            {
+              "const": "NON_APPLICABLE"
+            }
+          ],
+          "description": "Niveau de l'instrument de planification ; NON_APPLICABLE pour un document qui n'est pas un instrument de planification (loi, annuaire, tableau de bord)."
+        },
+        "niveau_planification_base": {
+          "type": "string"
+        }
+      }
+    },
+    "CadreStrategique": {
+      "type": "object",
+      "required": [
+        "id",
+        "libelle",
+        "document_id",
+        "noeuds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "libelle": {
+          "type": "string"
+        },
+        "periode_debut": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "periode_fin": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "document_id": {
+          "type": "string"
+        },
+        "noeuds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Noeud"
+          }
+        },
+        "echelon": {
+          "enum": [
+            "INTERNATIONAL",
+            "NATIONAL",
+            "SECTORIEL",
+            "MINISTERIEL",
+            "[MANQUANT]"
+          ]
+        },
+        "echelon_statut": {
+          "enum": [
+            "DEDUIT",
+            "MANQUANT"
+          ]
+        },
+        "niveau_planification": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NiveauPlanification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Noeud": {
+      "type": "object",
+      "required": [
+        "code",
+        "niveau",
+        "libelle",
+        "parent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_.]+$",
+          "description": "Identifiant unique du nœud, préfixé par le cadre (ex. PAM.A1.2.4)."
+        },
+        "niveau": {
+          "enum": [
+            "PILIER",
+            "AXE",
+            "PROGRAMME",
+            "OBJECTIF_STRATEGIQUE",
+            "IMPACT",
+            "EFFET_ATTENDU",
+            "ACTION",
+            "ACTIVITE",
+            "OBJECTIF_ODD",
+            "CIBLE_ODD"
+          ]
+        },
+        "libelle": {
+          "type": "string"
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objectif": {
+          "type": "string",
+          "description": "Objectif stratégique (programme) ou opérationnel (action)."
+        },
+        "resultat_attendu": {
+          "type": "string",
+          "description": "Impact (programme), effet (action) ou produit (activité)."
+        },
+        "attributs": {
+          "type": "object"
+        },
+        "source": {
+          "$ref": "#/$defs/RefSource"
+        }
+      }
+    },
+    "Alignement": {
+      "type": "object",
+      "required": [
+        "noeud_source",
+        "noeud_cible",
+        "type_lien",
+        "source",
+        "lien_pnd_deduit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "noeud_source": {
+          "type": "string"
+        },
+        "noeud_cible": {
+          "type": "string"
+        },
+        "type_lien": {
+          "enum": [
+            "EXPLICITE",
+            "INFERE_LIBELLE"
+          ],
+          "description": "EXPLICITE : lien écrit dans la source. INFERE_LIBELLE : rapprochement par identité de libellé, à valider."
+        },
+        "base": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RefSource"
+        },
+        "lien_pnd_deduit": {
+          "type": "boolean",
+          "description": "true : lien vers le PND déduit (non écrit dans les sources). false : lien écrit dans une source."
+        }
+      }
+    },
+    "Desagregation": {
+      "type": "object",
+      "required": [
+        "statut",
+        "niveaux"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "statut": {
+          "enum": [
+            "DISPONIBLE",
+            "NON_APPLICABLE",
+            "MANQUANT"
+          ]
+        },
+        "niveaux": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Mailles ou modalités disponibles dans les sources (ex. NATIONAL, REGION)."
+        },
+        "detail": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RefSource"
+        }
+      }
+    },
+    "Cible": {
+      "type": "object",
+      "required": [
+        "cadre_id",
+        "type_valeur",
+        "annee",
+        "valeur",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cadre_id": {
+          "type": "string"
+        },
+        "noeud_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type_valeur": {
+          "enum": [
+            "REFERENCE",
+            "CIBLE_ANNUELLE",
+            "CIBLE_CUMULEE",
+            "CIBLE_FINALE"
+          ]
+        },
+        "annee": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "valeur": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/Manquant"
+            }
+          ]
+        },
+        "unite": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RefSource"
+        },
+        "valeur_texte": {
+          "type": "string",
+          "description": "Valeur telle qu'écrite dans la source quand elle n'est pas un nombre simple (ex. « ≥ 6% », « 87,5/72,0 », « 21ème »)."
+        }
+      }
+    },
+    "Observation": {
+      "type": "object",
+      "required": [
+        "TIME_PERIOD",
+        "REF_AREA",
+        "OBS_VALUE"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "TIME_PERIOD": {
+          "type": "string",
+          "pattern": "^[0-9]{4}(-(Q[1-4]|S[12]|[0-9]{2}))?$"
+        },
+        "REF_AREA": {
+          "type": "string"
+        },
+        "SEX": {
+          "type": "string",
+          "default": "_T"
+        },
+        "AGE": {
+          "type": "string",
+          "default": "_T"
+        },
+        "VENTILATION": {
+          "type": "string",
+          "default": "_T"
+        },
+        "OBS_VALUE": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "OBS_STATUS": {
+          "enum": [
+            "A",
+            "E",
+            "P",
+            "O",
+            "M"
+          ],
+          "default": "A",
+          "description": "CL_OBS_STATUS : A normale, E estimée, P provisoire, O valeur manquante, M sans objet."
+        },
+        "COMMENT_OBS": {
+          "type": "string"
+        }
+      }
+    },
+    "Serie": {
+      "type": "object",
+      "required": [
+        "serie_code",
+        "libelle",
+        "type_correspondance",
+        "unite",
+        "freq",
+        "source",
+        "observations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "serie_code": {
+          "type": "string",
+          "pattern": "^S_[A-Z0-9_]+$"
+        },
+        "libelle": {
+          "type": "string",
+          "description": "Libellé exact de la série dans la source."
+        },
+        "type_correspondance": {
+          "enum": [
+            "IDENTIQUE",
+            "PROCHE"
+          ],
+          "description": "Relation entre la série statistique et l'indicateur du plan d'action."
+        },
+        "commentaire_correspondance": {
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/TexteOuManquant"
+        },
+        "definition_source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RefSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unite": {
+          "type": "string"
+        },
+        "unit_mult": {
+          "type": "integer",
+          "default": 0
+        },
+        "freq": {
+          "enum": [
+            "A",
+            "S",
+            "Q",
+            "M",
+            "[MANQUANT]"
+          ]
+        },
+        "source_primaire": {
+          "type": "string",
+          "description": "Mention « Source : » du tableau."
+        },
+        "source": {
+          "$ref": "#/$defs/RefSource"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Observation"
+          }
+        },
+        "sources_complementaires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RefSource"
+          }
+        },
+        "responsable_collecte": {
+          "$ref": "#/$defs/ResponsableCollecte"
+        }
+      }
+    },
+    "Indicateur": {
+      "type": "object",
+      "required": [
+        "id_unique",
+        "libelle",
+        "definition",
+        "definition_statut",
+        "formule_math",
+        "formule_statut",
+        "unite",
+        "unite_statut",
+        "periodicite",
+        "periodicite_statut",
+        "desagregation",
+        "source_officielle",
+        "structure_responsable",
+        "niveau_resultat",
+        "tracabilite",
+        "cibles",
+        "series",
+        "metadonnees_manquantes",
+        "historique_conflits",
+        "niveau_planification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id_unique": {
+          "type": "string",
+          "pattern": "^BF_[A-Z0-9]+_[A-Z]{3}_[0-9]{3}$",
+          "description": "ID_Unique validé : BF_<AGENCE>_<DOMAINE>_<NNN> (ex. BF_MTDPCE_INF_001)."
+        },
+        "libelle": {
+          "type": "string",
+          "description": "Libellé normalisé."
+        },
+        "libelles_source": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "libelle",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "libelle": {
+                "type": "string"
+              },
+              "source": {
+                "$ref": "#/$defs/RefSource"
+              }
+            }
+          }
+        },
+        "domaine": {
+          "enum": [
+            "INF",
+            "NUM",
+            "SEC",
+            "POS",
+            "GOV",
+            "TEL",
+            "DIF",
+            "MON",
+            "SYN",
+            "PND",
+            "ITC",
+            "CSM"
+          ],
+          "description": "INF infrastructures ; NUM transformation numérique ; SEC cybersécurité et protection des données ; POS postes ; GOV pilotage, ressources humaines et financières ; TEL téléphonie et internet ; DIF diffusion audiovisuelle ; MON monnaie électronique ; SYN données synoptiques ; PND indicateurs du PND portés par d'autres ministères ; ITC et CSM indicateurs des politiques sectorielles."
+        },
+        "definition": {
+          "$ref": "#/$defs/TexteOuManquant"
+        },
+        "definition_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "definition_source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RefSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formule_math": {
+          "$ref": "#/$defs/TexteOuManquant"
+        },
+        "formule_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "formule_source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RefSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unite": {
+          "enum": [
+            "NUMBER",
+            "PT",
+            "KM",
+            "PER_100_POP",
+            "PER_10000_POP",
+            "PER_100000_POP",
+            "IX",
+            "RO",
+            "T",
+            "XOF",
+            "MIN",
+            "DAY",
+            "GO",
+            "GBPS",
+            "MBPS",
+            "BPS",
+            "SMS",
+            "HAB",
+            "MW",
+            "GWH",
+            "M3",
+            "PER_100_KM2",
+            "PER_1000_KM2",
+            "[MANQUANT]"
+          ],
+          "description": "UNIT_MEASURE. Codes de la liste CL_UNIT_MEASURE du DSD mondial des ODD (IAEG-SDGs 1.20) : NUMBER, PT, KM, PER_100_POP, PER_10000_POP, PER_100000_POP, IX, RO, T. Codes locaux : XOF (ISO 4217), MIN, DAY, GO, GBPS, MBPS, BPS, SMS, HAB, MW, GWH, M3, PER_100_KM2, PER_1000_KM2. Détail dans listes_de_codes."
+        },
+        "unite_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "unite_source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RefSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit_mult": {
+          "type": "integer",
+          "default": 0
+        },
+        "periodicite": {
+          "enum": [
+            "A",
+            "S",
+            "Q",
+            "M",
+            "[MANQUANT]"
+          ],
+          "description": "FREQ (CL_FREQ) : A annuelle, S semestrielle, Q trimestrielle, M mensuelle."
+        },
+        "periodicite_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "periodicite_base": {
+          "type": "string"
+        },
+        "desagregation": {
+          "type": "object",
+          "required": [
+            "geo",
+            "genre",
+            "age"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "geo": {
+              "$ref": "#/$defs/Desagregation"
+            },
+            "genre": {
+              "$ref": "#/$defs/Desagregation"
+            },
+            "age": {
+              "$ref": "#/$defs/Desagregation"
+            },
+            "autres": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Desagregation"
+              }
+            }
+          }
+        },
+        "source_officielle": {
+          "$ref": "#/$defs/TexteOuManquant"
+        },
+        "source_officielle_ref": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RefSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "structure_responsable": {
+          "$ref": "#/$defs/TexteOuManquant"
+        },
+        "niveau_resultat": {
+          "enum": [
+            "IMPACT",
+            "EFFET",
+            "PRODUIT",
+            "ACTIVITE",
+            "INTRANT",
+            "STATISTIQUE"
+          ],
+          "description": "Chaîne de résultats : INTRANT (moyens), ACTIVITE (processus), PRODUIT, EFFET, IMPACT. STATISTIQUE : série de suivi sectoriel sans rattachement écrit à un cadre stratégique."
+        },
+        "tracabilite": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cadre_id",
+              "noeud_code",
+              "type_lien",
+              "lien_pnd_deduit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "cadre_id": {
+                "type": "string"
+              },
+              "noeud_code": {
+                "type": "string"
+              },
+              "type_lien": {
+                "enum": [
+                  "MESURE_DIRECTE",
+                  "VIA_ALIGNEMENT",
+                  "INDICATEUR_HOMONYME",
+                  "INDICATEUR_PROCHE"
+                ]
+              },
+              "commentaire": {
+                "type": "string"
+              },
+              "lien_pnd_deduit": {
+                "type": "boolean",
+                "description": "true si le rattachement au PND repose sur un alignement déduit."
+              }
+            }
+          }
+        },
+        "cibles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cible"
+          }
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Serie"
+          }
+        },
+        "controles_coherence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "niveau",
+              "message"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "niveau": {
+                "enum": [
+                  "INFO",
+                  "ALERTE"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string",
+                "description": "LIBELLE_NON_NEUTRE, INDICATEUR_FOURRE_TOUT (contrôles de rédaction)."
+              }
+            }
+          }
+        },
+        "metadonnees_manquantes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "historique_conflits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Conflit"
+          }
+        },
+        "indicateurs_lies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id_unique",
+              "relation"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id_unique": {
+                "type": "string"
+              },
+              "relation": {
+                "enum": [
+                  "IDENTIQUE",
+                  "PROCHE"
+                ]
+              },
+              "commentaire": {
+                "type": "string"
+              },
+              "statut": {
+                "enum": [
+                  "VALIDE",
+                  "DEDUIT"
+                ],
+                "description": "VALIDE : lien posé ou confirmé par une personne. DEDUIT : lien proposé par rapprochement automatique, à valider."
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Score de similarité du rapprochement automatique."
+              },
+              "methode": {
+                "type": "string"
+              },
+              "mots_cles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Concepts métier communs aux deux libellés."
+              }
+            }
+          }
+        },
+        "niveau_planification": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NiveauPlanification"
+            },
+            {
+              "const": "HORS_PLANIFICATION"
+            },
+            {
+              "$ref": "#/$defs/Manquant"
+            }
+          ],
+          "description": "Niveau principal : niveau le plus élevé des ancrages directs, ou hérité de l'indicateur de plan lié. HORS_PLANIFICATION : série statistique sans aucun ancrage. Le détail par ancrage est dans niveaux_planification."
+        },
+        "niveau_planification_statut": {
+          "enum": [
+            "DEDUIT",
+            "HERITE",
+            "NON_APPLICABLE",
+            "MANQUANT"
+          ],
+          "description": "DEDUIT : l'indicateur figure dans un instrument classé par la loi. HERITE : série qui reprend le niveau de l'indicateur de plan lié. NON_APPLICABLE : série sans ancrage (HORS_PLANIFICATION)."
+        },
+        "niveau_planification_base": {
+          "type": "string",
+          "description": "Document et article de la loi qui fondent la déduction."
+        },
+        "correspondance_odd": {
+          "type": "array",
+          "description": "Correspondance avec les ODD. Sans indicateur_odd : cible ODD que le Tableau 6 du PND associe à l'effet attendu de rattachement (via). Avec indicateur_odd : indicateur du cadre mondial de concept voisin, proposé automatiquement (statut DEDUIT, à valider).",
+          "items": {
+            "type": "object",
+            "required": [
+              "cible_odd",
+              "statut",
+              "base"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "cible_odd": {
+                "type": "string",
+                "pattern": "^[0-9]{1,2}\\.[0-9a-z]{1,2}$"
+              },
+              "indicateur_odd": {
+                "type": "string",
+                "pattern": "^[0-9]{1,2}\\.[0-9a-z]{1,2}\\.[0-9]{1,2}$"
+              },
+              "libelle_odd": {
+                "type": "string",
+                "description": "Intitulé officiel de l'indicateur mondial (ONU)."
+              },
+              "noeud_code": {
+                "type": "string",
+                "description": "Nœud du cadre ODD (ODD.C<cible>)."
+              },
+              "via": {
+                "type": "string",
+                "description": "Effet attendu du PND qui porte la correspondance."
+              },
+              "statut": {
+                "enum": [
+                  "SOURCE_DIRECTE",
+                  "DEDUIT"
+                ]
+              },
+              "base": {
+                "type": "string"
+              },
+              "source": {
+                "$ref": "#/$defs/RefSource"
+              }
+            }
+          }
+        },
+        "ancrages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ancrage"
+          }
+        },
+        "niveaux_planification": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "niveau",
+              "type_contribution",
+              "cadres"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "niveau": {
+                "$ref": "#/$defs/NiveauPlanification"
+              },
+              "type_contribution": {
+                "enum": [
+                  "DIRECTE",
+                  "INDIRECTE",
+                  "HERITEE"
+                ]
+              },
+              "cadres": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "responsable_collecte": {
+          "$ref": "#/$defs/ResponsableCollecte"
+        },
+        "identifiants_fusionnes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IdentifiantFusionne"
+          },
+          "description": "Anciens identifiants regroupés sous cet indicateur."
+        },
+        "niveau_resultat_propose": {
+          "enum": [
+            "ACTIVITE",
+            "INTRANT",
+            null
+          ],
+          "description": "Niveau proposé par déduction du libellé ; niveau_resultat n'est pas modifié."
+        },
+        "niveau_resultat_propose_base": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numerateur": {
+          "type": "string",
+          "description": "Grandeur comptée au numérateur ; NON_APPLICABLE pour une mesure simple ; [MANQUANT] sinon."
+        },
+        "numerateur_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "denominateur": {
+          "type": "string"
+        },
+        "denominateur_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "sens_evolution": {
+          "enum": [
+            "CROISSANT",
+            "DECROISSANT",
+            "[MANQUANT]"
+          ],
+          "description": "Sens dans lequel l'indicateur s'améliore."
+        },
+        "sens_evolution_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "type_agregation": {
+          "enum": [
+            "SOMME",
+            "MOYENNE",
+            "STOCK",
+            "[MANQUANT]"
+          ],
+          "description": "Agrégation dans le temps : SOMME (flux qui s'additionnent), MOYENNE (rapport, prix, durée), STOCK (état en fin de période)."
+        },
+        "type_agregation_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "decalage_publication": {
+          "type": "string",
+          "description": "Délai entre la fin de la période de référence et la publication."
+        },
+        "decalage_publication_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "limites": {
+          "type": "string",
+          "description": "Limites méthodologiques écrites dans les sources."
+        },
+        "limites_statut": {
+          "$ref": "#/$defs/StatutMeta"
+        },
+        "bases_deduction": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Règle suivie pour chaque champ au statut DEDUIT ou NON_APPLICABLE."
+        },
+        "completude": {
+          "type": "object",
+          "required": [
+            "score",
+            "champs_renseignes",
+            "champs_total",
+            "champs_manquants"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "champs_renseignes": {
+              "type": "integer"
+            },
+            "champs_total": {
+              "type": "integer"
+            },
+            "champs_manquants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Conflit": {
+      "type": "object",
+      "description": "Valeur écartée lors d'un conflit entre sources.",
+      "required": [
+        "champ",
+        "cle",
+        "valeur_retenue",
+        "source_retenue",
+        "valeur_ecartee",
+        "source_ecartee",
+        "regle"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "champ": {
+          "enum": [
+            "cible",
+            "reference",
+            "observation"
+          ]
+        },
+        "cle": {
+          "type": "string",
+          "description": "Année (cible, référence) ou REF_AREA|TIME_PERIOD|SEX|AGE|VENTILATION (observation)."
+        },
+        "valeur_retenue": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "source_retenue": {
+          "$ref": "#/$defs/RefSource"
+        },
+        "valeur_ecartee": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "source_ecartee": {
+          "$ref": "#/$defs/RefSource"
+        },
+        "regle": {
+          "enum": [
+            "DOCUMENT_LE_PLUS_RECENT",
+            "DEDOUBLONNAGE_EDITION_LA_PLUS_RECENTE"
+          ]
+        }
+      }
+    },
+    "NiveauPlanification": {
+      "description": "Niveau du système national de planification (Loi n°034-2018/AN, art. 4). EXPLORATOIRE : études prospectives et schémas d'aménagement (art. 5). STRATEGIQUE : document national d'orientation, politiques sectorielles, politique nationale de développement, stratégies, plans régionaux et communaux (art. 17). OPERATIONNEL : plans d'actions, documents budgétaires, projets et programmes, plans annuels (art. 61).",
+      "enum": [
+        "EXPLORATOIRE",
+        "STRATEGIQUE",
+        "OPERATIONNEL"
+      ]
+    },
+    "ResponsableCollecte": {
+      "type": "object",
+      "description": "Structure chargée de la collecte ou de la production de la donnée. organisation = code de organisations[] ou [MANQUANT] ; texte = mention telle qu'écrite dans la source.",
+      "required": [
+        "organisation",
+        "texte",
+        "statut"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "organisation": {
+          "type": "string"
+        },
+        "texte": {
+          "type": "string"
+        },
+        "statut": {
+          "enum": [
+            "SOURCE_DIRECTE",
+            "DEDUIT",
+            "MANQUANT"
+          ]
+        },
+        "base": {
+          "type": "string"
+        }
+      }
+    },
+    "Ancrage": {
+      "type": "object",
+      "description": "Ancrage d'un indicateur dans un cadre de planification (table pivot du modèle « référentiel unique, ancrages multiples »).",
+      "required": [
+        "cadre_id",
+        "noeud_code",
+        "role",
+        "type_contribution",
+        "statut",
+        "niveau_planification",
+        "echelon"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cadre_id": {
+          "type": "string"
+        },
+        "noeud_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "TRACEUR_PND",
+            "CONTRIBUTION_PND",
+            "CONTRIBUTION_SECTORIELLE",
+            "SUIVI_OPERATIONNEL",
+            "CORRESPONDANCE_ODD"
+          ],
+          "description": "Rôle de l'indicateur dans ce cadre, déduit de l'échelon du cadre et du type de contribution."
+        },
+        "type_contribution": {
+          "enum": [
+            "DIRECTE",
+            "INDIRECTE",
+            "HERITEE"
+          ],
+          "description": "DIRECTE : l'indicateur est écrit dans le document. INDIRECTE : rattachement par alignement entre cadres ou correspondance ODD. HERITEE : série statistique liée à un indicateur de plan (via_indicateur)."
+        },
+        "statut": {
+          "enum": [
+            "SOURCE_DIRECTE",
+            "DEDUIT",
+            "VALIDE"
+          ]
+        },
+        "niveau_planification": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NiveauPlanification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Niveau de planification du document du cadre (Loi n°034-2018/AN) ; null pour les ODD."
+        },
+        "echelon": {
+          "enum": [
+            "INTERNATIONAL",
+            "NATIONAL",
+            "SECTORIEL",
+            "MINISTERIEL",
+            "[MANQUANT]"
+          ]
+        },
+        "valeur_reference": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "annee",
+                "valeur",
+                "type_valeur"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "annee": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "valeur": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "valeur_texte": {
+                  "type": "string"
+                },
+                "type_valeur": {
+                  "enum": [
+                    "REFERENCE",
+                    "CIBLE_ANNUELLE",
+                    "CIBLE_CUMULEE",
+                    "CIBLE_FINALE"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "derniere_cible": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "annee",
+                "valeur",
+                "type_valeur"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "annee": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "valeur": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "valeur_texte": {
+                  "type": "string"
+                },
+                "type_valeur": {
+                  "enum": [
+                    "REFERENCE",
+                    "CIBLE_ANNUELLE",
+                    "CIBLE_CUMULEE",
+                    "CIBLE_FINALE"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "nb_cibles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "responsable_collecte": {
+          "$ref": "#/$defs/ResponsableCollecte"
+        },
+        "via_indicateur": {
+          "type": "string"
+        },
+        "base": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "Organisation": {
+      "type": "object",
+      "required": [
+        "code",
+        "libelle",
+        "type",
+        "sigles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "libelle": {
+          "type": "string"
+        },
+        "sigle_actuel": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "MINISTERE",
+            "STRUCTURE_RATTACHEE",
+            "DIRECTION",
+            "PROJET",
+            "EXTERNE",
+            "AUTRE"
+          ]
+        },
+        "rattachement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nb_indicateurs": {
+          "type": "integer"
+        },
+        "sigles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sigle",
+              "libelle",
+              "etat"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "sigle": {
+                "type": "string"
+              },
+              "libelle": {
+                "type": "string"
+              },
+              "periode_debut": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "periode_fin": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "etat": {
+                "enum": [
+                  "ACTUEL",
+                  "ANCIEN"
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/RefSource"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "IdentifiantFusionne": {
+      "type": "object",
+      "description": "Ancien identifiant fondu dans l'indicateur (dédoublonnage). L'identifiant n'est jamais réattribué.",
+      "required": [
+        "id_unique",
+        "libelle",
+        "type_fusion",
+        "statut"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id_unique": {
+          "type": "string"
+        },
+        "libelle": {
+          "type": "string"
+        },
+        "type_fusion": {
+          "enum": [
+            "DOUBLON_EXACT",
+            "VARIANTE_DESAGREGEE"
+          ]
+        },
+        "statut": {
+          "enum": [
+            "DEDUIT",
+            "VALIDE"
+          ],
+          "description": "DEDUIT = fusion décidée par les règles ; VALIDE = décision FUSIONNER du fichier d'arbitrage."
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dimension": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "concept": {
+              "type": "string",
+              "description": "Dimension qui distingue la variante : OPERATEUR, SEX, AGE, REF_AREA, VENTILATION."
+            },
+            "valeur": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Code porté par VENTILATION quand la variante ne couvrait qu'une modalité (ex. ONATEL_SA)."
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RefSource"
+          }
+        },
+        "observations_reprises": {
+          "type": "integer"
+        },
+        "observations_redondantes": {
+          "type": "integer"
+        },
+        "conflits": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}
